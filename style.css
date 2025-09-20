@@ -1,0 +1,763 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Splash Screen */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #0a0a0a, #1a1a1a, #0f0f0f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 1s ease-out;
+}
+
+.splash-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.welcome-animation {
+    text-align: center;
+    position: relative;
+}
+
+.road-gif {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a1a1a, #2a2a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.car-lights {
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(90deg, #fff, #ffeb3b, #fff);
+    border-radius: 10px;
+    animation: moveLights 2s infinite linear;
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    transform: translateY(-50%);
+    box-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+}
+
+.road-lines {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        #fff 10px,
+        #fff 20px
+    );
+    top: 50%;
+    transform: translateY(-50%);
+    animation: moveRoad 1s infinite linear;
+}
+
+@keyframes moveLights {
+    0% { left: -30px; }
+    100% { left: calc(100% + 30px); }
+}
+
+@keyframes moveRoad {
+    0% { background-position: 0 0; }
+    100% { background-position: -30px 0; }
+}
+
+.welcome-text {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeInText 2s ease-in-out 3s forwards;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* Main Content */
+.main-content {
+    display: none;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #0f0f0f 0%, #000000 100%);
+    position: relative;
+}
+
+.main-content.show {
+    display: block;
+}
+
+/* Stars Background */
+.stars, .stars2, .stars3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.stars {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="white" opacity="0.8"/><circle cx="80" cy="40" r="0.8" fill="white" opacity="0.6"/><circle cx="40" cy="70" r="1.2" fill="white" opacity="0.9"/><circle cx="90" cy="10" r="0.6" fill="white" opacity="0.7"/><circle cx="10" cy="90" r="0.9" fill="white" opacity="0.8"/></svg>') repeat;
+    animation: sparkle 20s linear infinite;
+}
+
+.stars2 {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="60" cy="30" r="0.7" fill="white" opacity="0.5"/><circle cx="30" cy="80" r="1.1" fill="white" opacity="0.7"/><circle cx="70" cy="70" r="0.5" fill="white" opacity="0.6"/></svg>') repeat;
+    animation: sparkle 25s linear infinite reverse;
+}
+
+.stars3 {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="0.8" fill="white" opacity="0.4"/><circle cx="15" cy="60" r="0.6" fill="white" opacity="0.5"/><circle cx="85" cy="80" r="1" fill="white" opacity="0.6"/></svg>') repeat;
+    animation: sparkle 30s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    background: linear-gradient(45deg, #fff, #ccc, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+@keyframes glow {
+    to { text-shadow: 0 0 40px rgba(255, 255, 255, 0.6); }
+}
+
+/* Text Section */
+.text-section {
+    padding: 80px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.text-content {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.text-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #f0f0f0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.text-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0.9;
+    text-align: justify;
+}
+
+.photo-content {
+    position: relative;
+}
+
+.photo-frame {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.romantic-photo {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(139, 69, 19, 0.2), rgba(255, 215, 0, 0.1));
+    border-radius: 15px;
+}
+
+/* Music Player */
+.music-section {
+    padding: 60px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.player-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.music-player {
+    background: linear-gradient(145deg, rgba(10, 10, 10, 0.95), rgba(20, 20, 20, 0.95));
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.vinyl-animation {
+    width: 60px;
+    height: 60px;
+    margin-right: 20px;
+    position: relative;
+}
+
+.vinyl-disc {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+    border-radius: 50%;
+    position: relative;
+    animation: rotate 4s linear infinite;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.vinyl-disc::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #000000;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.vinyl-disc::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.song-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: #f0f0f0;
+}
+
+.artist-name {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.time {
+    font-size: 0.9rem;
+    color: #ccc;
+    min-width: 40px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.progress-bar:hover .progress-thumb {
+    opacity: 1;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.play-pause {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    width: 60px;
+    height: 60px;
+}
+
+.play-pause:hover {
+    background: linear-gradient(45deg, #ff5252, #26c6da);
+    transform: scale(1.15);
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.volume-icon {
+    color: #ccc;
+}
+
+.volume-bar {
+    width: 80px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    border-radius: 2px;
+    width: 70%;
+}
+
+.volume-thumb {
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Road Animation */
+.road-animation {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0a0a0a 0%, #1a1a1a 50%, #000000 100%);
+}
+
+.road-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+.horizon {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    transform-origin: center;
+}
+
+.road {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 200%;
+    height: 60%;
+    background: linear-gradient(to bottom, #1a1a1a 0%, #000000 100%);
+    transform: translateX(-50%) rotateX(85deg);
+    transform-origin: bottom center;
+}
+
+.lane-lines {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.line {
+    position: absolute;
+    width: 4px;
+    height: 40px;
+    background: #fff;
+    left: 0;
+    animation: roadMove 2s linear infinite;
+}
+
+.line:nth-child(1) { top: 0%; animation-delay: 0s; }
+.line:nth-child(2) { top: 20%; animation-delay: -0.4s; }
+.line:nth-child(3) { top: 40%; animation-delay: -0.8s; }
+.line:nth-child(4) { top: 60%; animation-delay: -1.2s; }
+.line:nth-child(5) { top: 80%; animation-delay: -1.6s; }
+.line:nth-child(6) { top: 100%; animation-delay: -2s; }
+
+@keyframes roadMove {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px) scale(2);
+        opacity: 0;
+    }
+}
+
+.road-sides {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+}
+
+.side {
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to top, #000000, transparent);
+}
+
+.left-side {
+    left: 0;
+    transform-origin: bottom right;
+    transform: rotateX(85deg) rotateY(-10deg);
+}
+
+.right-side {
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotateX(85deg) rotateY(10deg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .splash-screen {
+        padding: 20px;
+    }
+    
+    .road-gif {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 20px;
+    }
+    
+    .welcome-text {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+    
+    .header {
+        padding: 40px 20px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .text-section {
+        padding: 40px 20px;
+    }
+    
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .text-content {
+        padding: 30px 20px;
+    }
+    
+    .text-content h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .text-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    
+    .romantic-photo {
+        height: 300px;
+    }
+    
+    .music-section {
+        padding: 40px 20px;
+    }
+    
+    .music-player {
+        padding: 20px;
+    }
+    
+    .player-header {
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .vinyl-animation {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .song-info h3 {
+        font-size: 1.2rem;
+    }
+    
+    .player-controls {
+        gap: 15px;
+    }
+    
+    .play-pause {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .volume-container {
+        justify-content: center;
+    }
+    
+    .volume-bar {
+        width: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .road-gif {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .welcome-text {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .text-content {
+        padding: 20px 15px;
+    }
+    
+    .text-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .text-content p {
+        font-size: 0.9rem;
+    }
+    
+    .romantic-photo {
+        height: 250px;
+    }
+    
+    .music-player {
+        padding: 15px;
+    }
+    
+    .vinyl-animation {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .song-info h3 {
+        font-size: 1rem;
+    }
+    
+    .artist-name {
+        font-size: 0.8rem;
+    }
+    
+    .player-controls {
+        gap: 10px;
+    }
+    
+    .play-pause {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .control-btn {
+        padding: 8px;
+    }
+    
+    .progress-container {
+        gap: 10px;
+    }
+    
+    .time {
+        font-size: 0.8rem;
+        min-width: 35px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header {
+        padding: 30px 15px;
+    }
+    
+    .main-title {
+        font-size: 1.8rem;
+    }
+    
+    .text-section, .music-section {
+        padding: 30px 15px;
+    }
+    
+    .text-content {
+        padding: 15px 10px;
+    }
+    
+    .music-player {
+        padding: 12px;
+    }
+    
+    .romantic-photo {
+        height: 200px;
+    }
+}
